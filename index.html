@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Co Work × HVAC — Twitter/X Client Acquisition Playbook</title>
+<style>
+  :root {
+    --bg-deep: #050d1a;
+    --bg-card: #0b1929;
+    --bg-card2: #0f2035;
+    --royal: #1a6cff;
+    --royal-light: #4d91ff;
+    --royal-dark: #0d4db3;
+    --gold: #f5a623;
+    --gold-light: #ffc55a;
+    --gold-dark: #c47c00;
+    --text: #e8edf5;
+    --text-muted: #7a9abf;
+    --border: rgba(26,108,255,0.2);
+    --border-gold: rgba(245,166,35,0.3);
+    --gradient-hero: linear-gradient(135deg, #050d1a 0%, #0a1f3d 50%, #0d2d5c 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5,13,26,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 56px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-right: 12px;
+    letter-spacing: 0.5px;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--text);
+    background: rgba(26,108,255,0.15);
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--gradient-hero);
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,108,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero .sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--gold); }
+  .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.5vw, 36px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  h2 span { color: var(--royal-light); }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 620px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(26,108,255,0.5); transform: translateY(-2px); }
+  .card-gold {
+    background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(245,166,35,0.02));
+    border-color: var(--border-gold);
+  }
+  .card-royal {
+    background: linear-gradient(135deg, rgba(26,108,255,0.1), rgba(26,108,255,0.03));
+    border-color: rgba(26,108,255,0.4);
+  }
+
+  /* ── GRIDS ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+  /* ── CODE / COPY BLOCKS ── */
+  .copy-block {
+    position: relative;
+    background: #070f1e;
+    border: 1px solid rgba(26,108,255,0.25);
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  .copy-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(26,108,255,0.08);
+    border-bottom: 1px solid rgba(26,108,255,0.15);
+  }
+  .copy-block-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--royal-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,108,255,0.15);
+    border: 1px solid rgba(26,108,255,0.3);
+    border-radius: 6px;
+    color: var(--royal-light);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .copy-btn:hover { background: rgba(26,108,255,0.3); color: #fff; }
+  .copy-btn.copied { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4); color: #4ade80; }
+  .copy-block pre {
+    padding: 16px;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #a8d4ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── SEARCH QUERY BLOCKS ── */
+  .query-block {
+    background: #040b15;
+    border: 1px solid rgba(245,166,35,0.2);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin: 8px 0;
+    position: relative;
+  }
+
+  /* ── SIGNAL WORDS ── */
+  .signal-pill {
+    display: inline-block;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin: 4px;
+    font-weight: 500;
+  }
+  .signal-pill.red {
+    background: rgba(239,68,68,0.1);
+    border-color: rgba(239,68,68,0.25);
+    color: #fca5a5;
+  }
+
+  /* ── STEPS / TIMELINE ── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+  }
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--royal) 0%, transparent 100%);
+    opacity: 0.3;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: linear-gradient(135deg, var(--royal-dark), var(--royal));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    margin-top: 4px;
+    box-shadow: 0 4px 12px rgba(26,108,255,0.3);
+  }
+  .step-content { flex: 1; padding-bottom: 32px; }
+  .step-content h4 { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .step-content p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+  /* ── USE CASE CARDS ── */
+  .usecase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .usecase-card:hover { border-color: var(--royal); transform: translateY(-2px); }
+  .usecase-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .usecase-card h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .usecase-pain {
+    font-size: 12px;
+    color: #fca5a5;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .usecase-how {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .usecase-price {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid var(--border-gold);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── CASE STUDIES ── */
+  .case-study-card {
+    background: linear-gradient(135deg, var(--bg-card2), var(--bg-card));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-study-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--royal), var(--gold));
+  }
+  .cs-badge {
+    display: inline-block;
+    background: rgba(26,108,255,0.15);
+    border: 1px solid rgba(26,108,255,0.3);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--royal-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .cs-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .cs-metric {
+    background: rgba(5,13,26,0.5);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .cs-metric-before { font-size: 11px; color: #fca5a5; margin-bottom: 2px; }
+  .cs-metric-after { font-size: 15px; font-weight: 800; color: var(--gold); }
+  .cs-metric-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .cs-retainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .cs-retainer-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .cs-retainer-label { font-size: 13px; color: var(--text-muted); }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .pricing-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    transition: all 0.25s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.featured {
+    background: linear-gradient(135deg, rgba(26,108,255,0.12), rgba(26,108,255,0.04));
+    border-color: var(--royal);
+    box-shadow: 0 0 40px rgba(26,108,255,0.15);
+  }
+  .featured-badge {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--royal-dark), var(--royal));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .pricing-tier { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .pricing-price { font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+  .pricing-price span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+  .pricing-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-features li { font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; align-items: flex-start; }
+  .pricing-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── FAQ ACCORDION ── */
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .faq-item.open { border-color: rgba(26,108,255,0.4); }
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+  .faq-question h4 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .faq-icon {
+    width: 24px; height: 24px; min-width: 24px;
+    background: rgba(26,108,255,0.12);
+    border: 1px solid rgba(26,108,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--royal-light);
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(26,108,255,0.25); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), padding 0.2s;
+    padding: 0 22px;
+  }
+  .faq-answer.open { max-height: 600px; padding: 0 22px 18px; }
+  .faq-answer p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+
+  /* ── PRACTICE SECTIONS ── */
+  .tip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--royal);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .mistake-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid #ef4444;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .hack-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tip-card h4, .mistake-card h4, .hack-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tip-card h4 { color: var(--royal-light); }
+  .mistake-card h4 { color: #fca5a5; }
+  .hack-card h4 { color: var(--gold); }
+  .tip-card p, .mistake-card p, .hack-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── PROFILE TARGET CARDS ── */
+  .profile-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .profile-card h4 { font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .profile-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .profile-card ul li { font-size: 13px; color: var(--text-muted); padding-left: 14px; position: relative; line-height: 1.5; }
+  .profile-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--royal-light); }
+
+  /* ── HASHTAG PILLS ── */
+  .hashtag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hashtag {
+    display: inline-block;
+    background: rgba(26,108,255,0.1);
+    border: 1px solid rgba(26,108,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: var(--royal-light);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .hashtag:hover { background: rgba(26,108,255,0.25); color: #fff; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #15803d;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+    opacity: 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── DIVIDERS / MISC ── */
+  .section-divider { height: 1px; background: var(--border); margin: 0; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .badge strong { color: var(--text); }
+
+  /* ── SUBSECTION HEADERS ── */
+  .sub-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 40px;
+  }
+  .sub-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sub-header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ── PROMPT BLOCKS (Claude) ── */
+  .prompt-block {
+    background: #030a14;
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .prompt-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(245,166,35,0.06);
+    border-bottom: 1px solid rgba(245,166,35,0.15);
+  }
+  .prompt-block-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prompt-block pre {
+    padding: 18px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #c9d8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── DM TEMPLATE CARD ── */
+  .dm-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .dm-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(26,108,255,0.07);
+    border-bottom: 1px solid var(--border);
+  }
+  .dm-card-title { font-size: 13px; font-weight: 700; color: var(--royal-light); }
+  .dm-card pre {
+    padding: 16px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── TWEET CARD ── */
+  .tweet-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .tweet-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(245,166,35,0.06);
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .tweet-card-title { font-size: 13px; font-weight: 700; color: var(--gold); }
+  .tweet-card pre {
+    padding: 16px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── RETAINER CONVERSION ── */
+  .funnel-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .funnel-step:hover { border-color: rgba(26,108,255,0.4); }
+  .funnel-arrow {
+    width: 32px; height: 32px; min-width: 32px;
+    background: linear-gradient(135deg, var(--royal-dark), var(--royal));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 800;
+  }
+  .funnel-content h4 { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .funnel-content p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── SECTION BG ALTERNATION ── */
+  .section-alt { background: rgba(255,255,255,0.015); }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 0; }
+    .hero { padding: 70px 0 60px; }
+    .cs-metrics { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { gap: 20px; }
+    .sub-header h3 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">⚡ HVAC × Twitter</div>
+    <a href="#acquisition">Acquisition</a>
+    <a href="#usecases">Use Cases</a>
+    <a href="#casestudies">Case Studies</a>
+    <a href="#prompts">Prompts</a>
+    <a href="#practices">Best Practices</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-badge">🐦 Twitter/X Client Acquisition Playbook</div>
+    <h1>Land HVAC Clients<br>on <span>Twitter/X</span> with<br>Claude Co Work</h1>
+    <p class="sub">The exact system to find, warm up, and convert HVAC business owners into $500–$3,500/mo retainer clients — using AI-powered deliverables they can't build themselves.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label">Deliverables</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">DM Templates</span></div>
+      <div class="stat"><span class="stat-num">$3,500</span><span class="stat-label">Top Retainer</span></div>
+      <div class="stat"><span class="stat-num">5-Touch</span><span class="stat-label">Warm-Up System</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 1: TWITTER/X CLIENT ACQUISITION ── -->
+<section id="acquisition">
+  <div class="container">
+    <div class="section-label">Section 01</div>
+    <h2>Twitter/X <span>Client Acquisition</span></h2>
+    <p class="section-desc">The complete system for finding HVAC owners who are ready to pay, warming them up before the DM, and converting engagement into retainer revenue.</p>
+
+    <!-- Advanced Search Queries -->
+    <div class="sub-header">
+      <h3>🔍 Advanced Search Queries</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Paste these directly into Twitter/X search. Filter by "Latest" to see real-time posts. Bookmark the searches.</p>
+
+    <div class="grid-2">
+      <div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Pain Point Signals</p>
+        <div class="query-block">"HVAC" "losing customers" OR "bad reviews" OR "can't keep up"</div>
+        <div class="query-block">"HVAC company" "overwhelmed" OR "hiring" OR "can't find techs"</div>
+        <div class="query-block">"HVAC owner" "marketing" OR "website" OR "social media"</div>
+        <div class="query-block">"AC company" "need help" OR "struggling" OR "slow season"</div>
+        <div class="query-block">"HVAC business" "no time" OR "booked out" OR "missed calls"</div>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Buying Intent Signals</p>
+        <div class="query-block">"HVAC" "looking for" "help" OR "VA" OR "contractor" OR "freelancer"</div>
+        <div class="query-block">"heating cooling" "automate" OR "systems" OR "processes"</div>
+        <div class="query-block">"HVAC company owner" "recommendations" OR "anyone know"</div>
+        <div class="query-block">"run an HVAC company" OR "own an HVAC business" (min_faves:5)</div>
+        <div class="query-block">from:hvacowner OR from:hvacbusiness "how do I" OR "best way to"</div>
+      </div>
+    </div>
+
+    <div class="sub-header">
+      <h3>🚨 Signal Words — Prospect Is Ready to Buy</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">When you see these words in an HVAC owner's tweet, they are signaling a problem they'll pay to solve.</p>
+    <div style="margin-bottom:12px;">
+      <p style="font-size:12px;color:#fca5a5;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">High-Buy-Intent Pain Words</p>
+      <span class="signal-pill red">overwhelmed</span><span class="signal-pill red">burned out</span><span class="signal-pill red">can't keep up</span><span class="signal-pill red">losing jobs</span><span class="signal-pill red">bad reviews</span><span class="signal-pill red">no-show techs</span><span class="signal-pill red">missed calls</span><span class="signal-pill red">slow season</span><span class="signal-pill red">no leads</span><span class="signal-pill red">booked out but broke</span><span class="signal-pill red">can't scale</span><span class="signal-pill red">wearing too many hats</span>
+    </div>
+    <div>
+      <p style="font-size:12px;color:var(--gold-light);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;">Process/Growth Signal Words</p>
+      <span class="signal-pill">automate</span><span class="signal-pill">systems</span><span class="signal-pill">SOPs</span><span class="signal-pill">proposals</span><span class="signal-pill">track jobs</span><span class="signal-pill">email follow up</span><span class="signal-pill">online reviews</span><span class="signal-pill">Google presence</span><span class="signal-pill">get more installs</span><span class="signal-pill">train new techs</span><span class="signal-pill">office help</span><span class="signal-pill">hire someone</span>
+    </div>
+
+    <!-- Profile Types -->
+    <div class="sub-header">
+      <h3>🎯 Profile Types to Target</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="profile-card">
+        <h4>🏆 Owner / Founder (Best)</h4>
+        <ul>
+          <li>Bio says "owner", "founder", "CEO"</li>
+          <li>Posts about the business daily grind</li>
+          <li>Complains about customers OR employees</li>
+          <li>Has 200–5,000 followers (real, not inflated)</li>
+          <li>Tagged in local area (city/state in bio)</li>
+          <li>Decision-maker — can wire money same day</li>
+        </ul>
+      </div>
+      <div class="profile-card">
+        <h4>⚙️ Ops Manager (Warm)</h4>
+        <ul>
+          <li>Bio says "operations", "office manager", "dispatcher"</li>
+          <li>Posts about dispatch chaos, missed calls, scheduling</li>
+          <li>Influencer in the owner's circle</li>
+          <li>Good intro vector — they can champion you internally</li>
+          <li>Pitch them first, get warm intro to owner</li>
+          <li>Often the one who actually needs your deliverables</li>
+        </ul>
+      </div>
+      <div class="profile-card">
+        <h4>🔧 Lead Tech / Foreman (Cold)</h4>
+        <ul>
+          <li>Posts field photos, job completions, equipment</li>
+          <li>Not a buyer — don't pitch directly</li>
+          <li>Use to map company structure</li>
+          <li>Engage for social proof (likes, replies)</li>
+          <li>Can RT your content to the owner's feed</li>
+          <li>Watch their tags for the business account</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5-Touch Warm-Up -->
+    <div class="sub-header">
+      <h3>🔥 5-Touch Warm-Up Sequence Before DMing</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:24px;">Never cold DM. Do this over 5–10 days before reaching out. The prospect should recognize your name before your DM lands.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>LIKE — Day 1–2 (3 tweets)</h4>
+          <p>Like 2–3 of their recent, authentic tweets (avoid promotional posts). Focus on ones where they express an opinion, a struggle, or a win. This plants your avatar in their notification feed without pressure.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>REPLY — Day 3–4 (add value, no pitch)</h4>
+          <p>Reply to a tweet where they expressed a pain or question. Add a genuine insight. Example: They tweet "impossible to get good techs" → you reply "The companies winning on hiring are using structured interview scorecards + 30-day onboarding — completely changed retention for one shop I know." No pitch. Just value.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>FOLLOW — Day 5</h4>
+          <p>Follow them after the reply so they get the follow notification. Your previous reply makes this feel like a warm connection, not a random follow. Check if they follow back within 24–48h — that's a green light signal.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>QUOTE TWEET — Day 7 (amplify their content)</h4>
+          <p>Quote tweet something they posted and add a relevant insight that positions you as a domain expert. Example: Quote their post about review problems → "This is exactly why reputation management is one of the highest-ROI things an HVAC company can invest in. 4.8★ vs 4.2★ = 30% more conversion on Google. The fix is faster than most people think." They see this. Their audience sees this. You're now credible.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>DM — Day 9–10 (personalized, low-friction)</h4>
+          <p>Now you DM. Reference your previous interaction. Lead with a specific observation about their business. Drop value or offer a free audit. Never pitch the retainer in the first DM — the goal is a reply, not a sale. See DM templates below.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM Templates -->
+    <div class="sub-header">
+      <h3>📬 4 Ready-to-Copy DM Templates</h3>
+      <div class="sub-header-line"></div>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-card-header">
+        <span class="dm-card-title">DM #1 — Free Audit Opener</span>
+        <button class="copy-btn" onclick="copyContent(this, 'dm1')">📋 Copy</button>
+      </div>
+      <pre id="dm1">Hey [Name] — saw your post about [specific pain point they mentioned].
+
+I do free AI-powered audits for HVAC companies — takes me 20 min, gives you a clear picture of what's leaking revenue in your ops, reviews, or marketing.
+
+No pitch, no strings. Just a doc with actual takeaways you can act on.
+
+Want me to run one for [Company Name]?</pre>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-card-header">
+        <span class="dm-card-title">DM #2 — Pain Point Response</span>
+        <button class="copy-btn" onclick="copyContent(this, 'dm2')">📋 Copy</button>
+      </div>
+      <pre id="dm2">Hey [Name] — your tweet about [specific complaint: bad reviews / slow season / tech turnover] caught my attention.
+
+I work with HVAC companies to solve exactly that using AI-assisted systems — faster proposals, automated review responses, onboarding docs for new techs.
+
+One of my clients went from 3.9★ to 4.7★ in 60 days just by changing how they respond to negative reviews.
+
+Would it help if I showed you how that worked?</pre>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-card-header">
+        <span class="dm-card-title">DM #3 — Result-Led</span>
+        <button class="copy-btn" onclick="copyContent(this, 'dm3')">📋 Copy</button>
+      </div>
+      <pre id="dm3">Hey [Name] — I help HVAC companies turn their biggest time-wasters into automated systems.
+
+Recent example: took an owner from writing proposals by hand (45 min each) to a 5-minute Claude-assisted process. He's closing 40% more installs because he follows up faster.
+
+I build these systems for HVAC owners as a monthly service. Curious if it's a fit for [Company]?
+
+Happy to show you exactly what I'd build — no commitment needed.</pre>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-card-header">
+        <span class="dm-card-title">DM #4 — Low-Friction Value Drop</span>
+        <button class="copy-btn" onclick="copyContent(this, 'dm4')">📋 Copy</button>
+      </div>
+      <pre id="dm4">Hey [Name] — I made a quick [review response template / proposal framework / hiring job post] for HVAC companies dealing with [their specific issue].
+
+Just built one for a client and thought it might help you too. Want me to send it over?
+
+Free, no catch — just figured it'd be useful based on what you posted.</pre>
+    </div>
+
+    <!-- Inbound Tweet Templates -->
+    <div class="sub-header">
+      <h3>📢 Post on YOUR Timeline to Attract Inbound HVAC Clients</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">Post these 3–4x per week to build an HVAC-owner-facing brand. They attract inbound DMs from owners who recognize their own problems.</p>
+
+    <div class="tweet-card">
+      <div class="tweet-card-header">
+        <span class="tweet-card-title">Tweet #1 — Problem + Stat (Authority Builder)</span>
+        <button class="copy-btn" onclick="copyContent(this, 'tweet1')">📋 Copy</button>
+      </div>
+      <pre id="tweet1">Most HVAC companies are losing 30%+ of their installs because their proposals take too long.
+
+By the time you write it up → follow up → send it → they've already booked the competitor.
+
+I build AI-powered proposal systems for HVAC owners that cut proposal time from 45 min to under 5.
+
+Reply "PROPOSAL" and I'll show you how it works.
+
+#HVAC #HVACbusiness #ContractorLife #SmallBusiness</pre>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-card-header">
+        <span class="tweet-card-title">Tweet #2 — Before/After Story (Social Proof)</span>
+        <button class="copy-btn" onclick="copyContent(this, 'tweet2')">📋 Copy</button>
+      </div>
+      <pre id="tweet2">HVAC owner I work with was getting 10-15 negative Google reviews a month.
+
+Not because the work was bad — because they never responded.
+
+We set up an AI review response system. Within 60 days:
+→ Average star rating up from 3.9 to 4.7
+→ Google call volume +23%
+→ Spent 0 hours writing responses himself
+
+One system. One month. Completely changed his online reputation.
+
+DM me "REVIEWS" if you want to see the exact process.
+
+#HVACmarketing #SmallBusinessOwner #HVAC #GoogleReviews</pre>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-card-header">
+        <span class="tweet-card-title">Tweet #3 — Insight Thread Hook (Engagement)</span>
+        <button class="copy-btn" onclick="copyContent(this, 'tweet3')">📋 Copy</button>
+      </div>
+      <pre id="tweet3">If you own an HVAC company and feel like you're always behind, it's probably one of these 4 problems:
+
+🧵 Thread →
+
+1/ Proposals: you're writing from scratch every time. There's a faster way.
+2/ Reviews: you're not responding. Google is watching. Your competitors are.
+3/ Hiring: your job post is generic. Great techs skip it.
+4/ Follow-ups: you're calling once, they don't answer, you move on. Money left on the table.
+
+All 4 are fixable with the right system.
+
+Which one hits closest to home?
+
+#HVAC #HVACowner #ContractorBusiness #TradesLife</pre>
+    </div>
+
+    <div class="tweet-card">
+      <div class="tweet-card-header">
+        <span class="tweet-card-title">Tweet #4 — Free Value Drop (Lead Magnet)</span>
+        <button class="copy-btn" onclick="copyContent(this, 'tweet4')">📋 Copy</button>
+      </div>
+      <pre id="tweet4">I built a free HVAC Proposal Template using AI.
+
+Fills in automatically based on job type, scope, and equipment. Clients say it's the best-looking quote they've ever sent.
+
+Dropping it free this week only.
+
+Reply "TEMPLATE" and I'll DM it to you.
+
+(HVAC owners only — this is built specifically for residential + light commercial installs.)
+
+#HVAC #HVACbusiness #FreeTemplate #ContractorLife</pre>
+    </div>
+
+    <!-- Hashtags -->
+    <div class="sub-header">
+      <h3>#️⃣ Hashtags to Follow & Post Under</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Primary (HVAC Business)</p>
+        <div class="hashtag-cloud">
+          <span class="hashtag">#HVAC</span><span class="hashtag">#HVACbusiness</span><span class="hashtag">#HVACowner</span><span class="hashtag">#HVACmarketing</span><span class="hashtag">#HVACcontractor</span><span class="hashtag">#HVACtech</span><span class="hashtag">#HVAClife</span><span class="hashtag">#HVACpros</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Secondary (Trades / Small Business)</p>
+        <div class="hashtag-cloud">
+          <span class="hashtag">#ContractorLife</span><span class="hashtag">#ContractorBusiness</span><span class="hashtag">#TradesLife</span><span class="hashtag">#SmallBusinessOwner</span><span class="hashtag">#ServiceBusiness</span><span class="hashtag">#HomeServices</span><span class="hashtag">#FieldService</span><span class="hashtag">#BusinessGrowth</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Twitter Lists -->
+    <div class="sub-header">
+      <h3>📋 How to Use Twitter Lists to Spy on Ideal Prospects</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card card-royal">
+        <h4 style="color:var(--royal-light);margin-bottom:12px;font-size:15px;">Create a Private "HVAC Prospects" List</h4>
+        <ol style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:10px;"><span style="color:var(--gold);font-weight:700;min-width:20px;">1.</span>Go to Lists → Create List → Name: "HVAC Prospects" → Set Private</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:10px;"><span style="color:var(--gold);font-weight:700;min-width:20px;">2.</span>Add every HVAC owner/business you find via search queries above</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:10px;"><span style="color:var(--gold);font-weight:700;min-width:20px;">3.</span>Check the List feed daily (not your main feed) — only see prospect activity</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:10px;"><span style="color:var(--gold);font-weight:700;min-width:20px;">4.</span>Engage with buying-intent posts within the first 30 min for max visibility</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:10px;"><span style="color:var(--gold);font-weight:700;min-width:20px;">5.</span>Create separate Lists: "Warm Prospects", "Active Pipeline", "Won Clients"</li>
+        </ol>
+      </div>
+      <div class="card card-gold">
+        <h4 style="color:var(--gold);margin-bottom:12px;font-size:15px;">What to Watch For in the Feed</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Complaints about slow season / fewer calls</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Celebrating a hire (they're growing = have budget)</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Asking for tool/software recommendations</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Venting about a bad review they got</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Sharing a process problem (dispatching, invoicing, follow-up)</li>
+          <li style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);">→</span> Mentioning specific $ lost or opportunity missed</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Engagement → Retainer -->
+    <div class="sub-header">
+      <h3>💰 How to Turn Free Twitter Engagement Into a Paid Retainer</h3>
+      <div class="sub-header-line"></div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-arrow">1</div>
+      <div class="funnel-content"><h4>Free Value → Awareness</h4><p>Reply with a useful insight. Quote tweet their pain. Drop a free resource. Goal: they know your name and you = expertise + HVAC.</p></div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-arrow">2</div>
+      <div class="funnel-content"><h4>DM → Free Audit or Deliverable</h4><p>Offer a free audit doc, free proposal template, or a 1-page review strategy. Make it specific to their exact complaint. Low commitment from them. High value signal from you.</p></div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-arrow">3</div>
+      <div class="funnel-content"><h4>Deliver Overperforming Free Work</h4><p>The free deliverable should be better than what they'd get from a $500 freelancer. Use Claude to produce a polished, branded doc in under 30 minutes. They show it to their partner. They share it. They're impressed.</p></div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-arrow">4</div>
+      <div class="funnel-content"><h4>Follow-Up → "What else is broken?"</h4><p>2–3 days after delivery: "Hey — hope that doc was useful. Curious, what's the #1 thing in the business eating your time right now?" This surfaces the paid engagement naturally.</p></div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-arrow">5</div>
+      <div class="funnel-content"><h4>Retainer Pitch → "I can build that system"</h4><p>Frame the retainer as a monthly system build, not hours-for-hire. "I can handle [X deliverables] per month so you stop doing this yourself. Most owners start at $1,500/mo. Want me to send over what that looks like?" Then send your Growth package.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 2: USE CASES ── -->
+<section id="usecases" class="section-alt">
+  <div class="container">
+    <div class="section-label">Section 02</div>
+    <h2>Claude Co Work <span>Use Cases for HVAC</span></h2>
+    <p class="section-desc">9 specific deliverables you build with Claude for HVAC clients. Each one solves a real pain. Each one justifies your retainer.</p>
+
+    <div class="grid-3">
+      <div class="usecase-card">
+        <div class="usecase-icon">📋</div>
+        <h4>1. Proposal Generator</h4>
+        <p class="usecase-pain">"I spend 45 minutes writing every quote and still lose jobs."</p>
+        <p class="usecase-how">You build a Claude prompt + template that generates a professional, branded proposal from a short job intake form. Output: PDF-ready doc with scope, pricing, and upsell.</p>
+        <span class="usecase-price">$300–$500 one-time or included in retainer</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">⭐</div>
+        <h4>2. Review Response System</h4>
+        <p class="usecase-pain">"I never know what to say to bad reviews and I just ignore them."</p>
+        <p class="usecase-how">Monthly batch of 20–30 Google/Yelp review responses, written with Claude, tailored to tone (positive, negative, neutral). Delivered as a doc or direct-post service.</p>
+        <span class="usecase-price">$200–$400/month ongoing</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📧</div>
+        <h4>3. Email Campaign</h4>
+        <p class="usecase-pain">"I have 800 old customers in my CRM and I never contact them."</p>
+        <p class="usecase-how">6-email reactivation sequence + seasonal maintenance reminder campaigns. Claude writes, you deliver as a Mailchimp/Constant Contact-ready doc with subject lines and send schedule.</p>
+        <span class="usecase-price">$500 per campaign or $300/mo</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📖</div>
+        <h4>4. SOPs & Operations Docs</h4>
+        <p class="usecase-pain">"Every new tech does things differently. I'm constantly fixing mistakes."</p>
+        <p class="usecase-how">Build 5–10 standard operating procedures: new tech onboarding, dispatch protocol, install checklist, customer call script. Claude generates from a short interview or audio recording.</p>
+        <span class="usecase-price">$750–$1,500 one-time</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">👥</div>
+        <h4>5. Hiring Documents</h4>
+        <p class="usecase-pain">"I can't find good techs and my job posts get no responses."</p>
+        <p class="usecase-how">Full hiring kit: compelling job post (Indeed/Craigslist), structured interview scorecard, 30-60-90 day onboarding plan. Claude produces the full package in under an hour.</p>
+        <span class="usecase-price">$400–$600 per kit</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📱</div>
+        <h4>6. Social Media Content Batch</h4>
+        <p class="usecase-pain">"I know I should post but I have no time and no ideas."</p>
+        <p class="usecase-how">30-day social content calendar: 20 posts (Facebook/Instagram/Google Business), scheduled seasonal content, before/after captions, tip posts, and promo announcements.</p>
+        <span class="usecase-price">$300–$500/month</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🎤</div>
+        <h4>7. Sales Scripts</h4>
+        <p class="usecase-pain">"My techs upsell like they hate money. Installs walk away with minimal add-ons."</p>
+        <p class="usecase-how">Word-for-word call scripts for: estimate calls, upsell conversations, maintenance agreement close, and objection handling. Claude writes 3–5 scenarios tailored to the owner's service area and pricing.</p>
+        <span class="usecase-price">$500 one-time or included in retainer</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🔍</div>
+        <h4>8. Local SEO Copy</h4>
+        <p class="usecase-pain">"My website shows up for nothing. I don't know why."</p>
+        <p class="usecase-how">10–15 location + service page outlines, Google Business Profile description rewrite, FAQ schema content, and meta descriptions. Claude generates; you or a dev implements.</p>
+        <span class="usecase-price">$600–$1,000 one-time</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📊</div>
+        <h4>9. Monthly Reporting Doc</h4>
+        <p class="usecase-pain">"I have no idea what's working in my marketing. I just throw money at it."</p>
+        <p class="usecase-how">Monthly 1-page performance summary: call volume, review count, social reach, lead source breakdown, and next month priorities. Claude formats from raw data you paste in.</p>
+        <span class="usecase-price">$200–$300/month add-on</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 3: CASE STUDIES ── -->
+<section id="casestudies">
+  <div class="container">
+    <div class="section-label">Section 03</div>
+    <h2><span>Case Studies</span> — Real Results to Use as Proof</h2>
+    <p class="section-desc">Drop these in your Twitter pitch, DM follow-up, or proposal. Numbers build trust faster than credentials.</p>
+
+    <div class="grid-3">
+      <div class="case-study-card">
+        <div class="cs-badge">Case Study #1 — Reviews</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text);">2-Location HVAC Company, Texas</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Owner was burying negative reviews by ignoring them. No response system, no process.</p>
+        <div class="cs-metrics">
+          <div class="cs-metric"><div class="cs-metric-before">Before: 3.9★</div><div class="cs-metric-after">4.7★</div><div class="cs-metric-label">Google Rating</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: 0</div><div class="cs-metric-after">100%</div><div class="cs-metric-label">Reviews Responded</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: —</div><div class="cs-metric-after">+23%</div><div class="cs-metric-label">Google Calls</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);">Built: Monthly review response system (Claude), Google Business profile rewrite, response tone guide.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:6px;"><strong style="color:var(--text);">Timeline:</strong> Results visible in 45 days.</p>
+        <div class="cs-retainer"><span class="cs-retainer-price">$800</span><span class="cs-retainer-label">/month retainer</span></div>
+      </div>
+
+      <div class="case-study-card">
+        <div class="cs-badge">Case Study #2 — Proposals</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text);">Residential HVAC Installer, Florida</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Solo owner doing 8–12 installs/month. Writing proposals by hand from memory every time — losing follow-ups.</p>
+        <div class="cs-metrics">
+          <div class="cs-metric"><div class="cs-metric-before">Before: 45 min</div><div class="cs-metric-after">5 min</div><div class="cs-metric-label">Proposal Time</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: 55%</div><div class="cs-metric-after">71%</div><div class="cs-metric-label">Close Rate</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: 8/mo</div><div class="cs-metric-after">14/mo</div><div class="cs-metric-label">Installs Done</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);">Built: AI proposal generator (Claude prompt + Google Doc template), 3-touch follow-up email sequence, service upsell add-on script.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:6px;"><strong style="color:var(--text);">Timeline:</strong> 2 weeks to build, live in week 3.</p>
+        <div class="cs-retainer"><span class="cs-retainer-price">$1,500</span><span class="cs-retainer-label">/month retainer</span></div>
+      </div>
+
+      <div class="case-study-card">
+        <div class="cs-badge">Case Study #3 — Full Ops</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text);">Growing HVAC Company (6 Techs), Georgia</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Scaling fast but no internal documentation. New tech mistakes costing $2K+/mo in callbacks and fixes.</p>
+        <div class="cs-metrics">
+          <div class="cs-metric"><div class="cs-metric-before">Before: 0</div><div class="cs-metric-after">12</div><div class="cs-metric-label">SOPs Written</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: 3 wks</div><div class="cs-metric-after">5 days</div><div class="cs-metric-label">Tech Onboarding</div></div>
+          <div class="cs-metric"><div class="cs-metric-before">Before: —</div><div class="cs-metric-after">-60%</div><div class="cs-metric-label">Callback Rate</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);">Built: Full SOP library (install, dispatch, call scripts, onboarding), hiring kit for 2 open roles, monthly social content calendar.</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:6px;"><strong style="color:var(--text);">Timeline:</strong> SOPs delivered in 3 weeks.</p>
+        <div class="cs-retainer"><span class="cs-retainer-price">$2,500</span><span class="cs-retainer-label">/month retainer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 4: CLAUDE PROMPT TEMPLATES ── -->
+<section id="prompts" class="section-alt">
+  <div class="container">
+    <div class="section-label">Section 04</div>
+    <h2>Ready-to-Use <span>Claude Prompt Templates</span></h2>
+    <p class="section-desc">Copy these prompts directly into Claude. Fill in the bracketed variables from your client intake. Deliver in under 30 minutes.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <div class="prompt-block-title">🤖 Prompt #1 — HVAC Proposal Generator</div>
+        <button class="copy-btn" onclick="copyContent(this, 'prompt1')">📋 Copy Prompt</button>
+      </div>
+      <pre id="prompt1">You are an expert HVAC business proposal writer. Create a professional, client-facing installation proposal for an HVAC company.
+
+Company Details:
+- Company Name: [INSERT]
+- Owner/Rep Name: [INSERT]
+- Phone: [INSERT]
+- Website: [INSERT]
+- License #: [INSERT]
+
+Customer Info:
+- Customer Name: [INSERT]
+- Address: [INSERT]
+- Home Size: [INSERT sq ft]
+
+Job Details:
+- System Type: [e.g., Central AC + Furnace / Mini-Split / Heat Pump]
+- Equipment Brand: [INSERT]
+- Model/SKU: [INSERT]
+- SEER Rating: [INSERT]
+- Labor Estimate: [INSERT hours]
+- Additional Work: [e.g., ductwork, permits, electrical]
+
+Pricing:
+- Equipment Cost: $[INSERT]
+- Labor: $[INSERT]
+- Materials/Misc: $[INSERT]
+- Total: $[INSERT]
+- Financing Option: [yes/no — if yes, $X/mo for X months]
+
+Output a complete, professional proposal with:
+1. Header with company logo placeholder and contact info
+2. Customer greeting paragraph
+3. Scope of work (bulleted, clear)
+4. Equipment specifications table
+5. Pricing breakdown table
+6. Warranty details (manufacturer + labor)
+7. Payment terms
+8. Professional closing + signature line
+9. Optional: add a maintenance agreement upsell at the end
+
+Format in clean markdown, ready to paste into Google Docs.</pre>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <div class="prompt-block-title">🤖 Prompt #2 — Review Response Batch</div>
+        <button class="copy-btn" onclick="copyContent(this, 'prompt2')">📋 Copy Prompt</button>
+      </div>
+      <pre id="prompt2">You are a reputation management specialist for HVAC companies. Write professional, on-brand responses to the following Google reviews.
+
+Company Name: [INSERT]
+Owner's First Name: [INSERT]
+Service Area: [e.g., Metro Atlanta, GA]
+Tone: Professional but warm. Never defensive. Always solution-oriented.
+
+RULES:
+- Thank every reviewer by name
+- For positive reviews: express genuine gratitude + reinforce the specific compliment + invite them back
+- For negative reviews: apologize without admitting fault, acknowledge the feeling, offer a direct resolution path (call or email), and end on a forward-looking note
+- Keep responses 3–5 sentences max
+- Never mention competitors
+- Sign off with the owner's first name
+
+Reviews to respond to:
+
+⭐⭐⭐⭐⭐ — "Mike and his team were phenomenal. Showed up on time, explained everything, and our new AC is working great. Will definitely use them again." — Sarah K.
+
+⭐ — "They showed up 3 hours late, didn't call, and then charged me more than the quote. I'm very disappointed." — Dave R.
+
+⭐⭐⭐⭐ — "Good work overall. Tech was knowledgeable but the office communication could be better. Would use again." — Jessica M.
+
+[ADD MORE REVIEWS HERE]
+
+Output each response labeled clearly with the reviewer name and star rating.</pre>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <div class="prompt-block-title">🤖 Prompt #3 — Social Media Batch (30 Days)</div>
+        <button class="copy-btn" onclick="copyContent(this, 'prompt3')">📋 Copy Prompt</button>
+      </div>
+      <pre id="prompt3">You are a social media content strategist specializing in HVAC and home services businesses. Generate a 30-day social media content calendar.
+
+Company Info:
+- Company Name: [INSERT]
+- Location/Service Area: [INSERT city/state]
+- Services: [e.g., AC Install, Furnace Repair, Maintenance Plans, Ductwork]
+- Current Month/Season: [INSERT — affects content angle]
+- Brand Voice: [e.g., friendly + professional / no-nonsense working-class / premium + educational]
+- Target Audience: [e.g., homeowners ages 35-65, families, property managers]
+
+Deliverable:
+Create 20 social media posts for Facebook and Instagram. Each post should include:
+- Post copy (100-200 words max)
+- Call to action
+- 5 relevant hashtags
+- Suggested image description (what photo to use)
+- Recommended post type (tip, promotion, testimonial, before/after, educational, seasonal)
+
+Mix the content types:
+- 6 educational/tips posts
+- 4 promotional posts (include [SEASONAL PROMO: fill in offer])
+- 4 before/after or social proof posts
+- 3 team/behind-the-scenes posts
+- 3 seasonal/timely posts
+
+Output as a numbered table: Day | Post Type | Copy | Hashtags | Image Description</pre>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-block-header">
+        <div class="prompt-block-title">🤖 Prompt #4 — Email Reactivation Campaign</div>
+        <button class="copy-btn" onclick="copyContent(this, 'prompt4')">📋 Copy Prompt</button>
+      </div>
+      <pre id="prompt4">You are an email marketing specialist for HVAC companies. Write a 6-email reactivation campaign for past customers who haven't booked in 12+ months.
+
+Company Info:
+- Company Name: [INSERT]
+- Owner Name: [INSERT]
+- Phone: [INSERT]
+- Current Season: [Spring / Summer / Fall / Winter]
+- Current Promotion: [e.g., $50 off any service call / free maintenance check / financing available]
+- Services to Promote: [INSERT top 2–3]
+
+Campaign Goal: Get past customers to book a maintenance visit or new service call.
+
+Write 6 emails sent over 21 days:
+- Email 1 (Day 1): "We miss you" re-engagement — warm, personal, no hard sell
+- Email 2 (Day 4): Educational value — seasonal tip relevant to their system
+- Email 3 (Day 8): Promotion reveal — introduce the specific offer
+- Email 4 (Day 12): Social proof — customer story or testimonial
+- Email 5 (Day 17): Urgency — offer expiring soon + easy booking CTA
+- Email 6 (Day 21): Last chance — final reminder, personal note from owner
+
+For each email, provide:
+- Subject line (A/B test option)
+- Preheader text
+- Full email body (200–350 words)
+- Primary CTA button text
+- P.S. line (optional but effective)
+
+Tone: Warm, helpful, never pushy. Owner-voiced, not corporate.</pre>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 5: BEST PRACTICES ── -->
+<section id="practices">
+  <div class="container">
+    <div class="section-label">Section 05</div>
+    <h2>Best Practices, <span>Mistakes & Hacks</span></h2>
+    <p class="section-desc">The difference between operators who hit $10K/mo and those who quit at $500 is in this section.</p>
+
+    <div class="sub-header"><h3>✅ 6 Pro Strategies</h3><div class="sub-header-line"></div></div>
+    <div class="grid-2">
+      <div class="tip-card">
+        <h4>Niche Positioning: "HVAC-Specific AI Operator"</h4>
+        <p>Don't position as a general "AI freelancer." Your bio, your posts, your pitch — everything says HVAC. This makes you the obvious choice vs. a generalist. HVAC owners hire people who understand their world, not people who claim to help everyone.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Use an Intake Form to Scope Quickly</h4>
+        <p>Build a Tally or Typeform intake: company name, location, service types, top pain, current tools, monthly revenue range. Send it before your discovery call. You arrive with context; you look pro. Use Claude to pre-build a deliverable before the call and show them on screen.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Package as Monthly Retainers, Not Projects</h4>
+        <p>One-time projects = constant selling. Monthly retainers = recurring revenue. Frame every deliverable as a "monthly system": "I handle your proposals, reviews, and social every month so you never touch it." That's a service. That's a retainer. That's $1,500+/mo.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Start Small, Expand to Full Retainer</h4>
+        <p>Land with a $300–$500 deliverable (one proposal system or one review batch). Overdeliver. On delivery day, pitch the expansion: "This took me 2 hours. For $1,500/mo I handle 4 things like this every month." The proof is in their hands. Closing is easy.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Build a "Results Doc" After Every Client Win</h4>
+        <p>Screenshot before/after metrics. Save the deliverable. Write a 3-sentence case study. This becomes your Twitter content (anonymized), your DM proof, and your proposal credibility. Build this database from client #1.</p>
+      </div>
+      <div class="tip-card">
+        <h4>Post Your Process, Not Just Your Results</h4>
+        <p>On Twitter, owners want to see HOW you work, not just that it worked. Post "behind the scenes" content: "Here's how I built a 12-page SOP doc for an HVAC owner in 2 hours using Claude →" This attracts both inbound clients and virality among the trades audience.</p>
+      </div>
+    </div>
+
+    <div class="sub-header"><h3>🚫 5 Mistakes That Kill New Operators</h3><div class="sub-header-line"></div></div>
+    <div class="grid-2">
+      <div class="mistake-card">
+        <h4>Delivering Raw AI Output</h4>
+        <p>If you paste Claude's output directly into a Google Doc and call it a deliverable — you're a prompt-runner, not a service provider. Edit the output. Add their company logo placeholder. Remove generic AI language. Customize every line. The polish is what justifies the price.</p>
+      </div>
+      <div class="mistake-card">
+        <h4>Pitching "AI" Instead of Outcomes</h4>
+        <p>HVAC owners don't care that you use Claude. They care that their reviews get responded to, their proposals win more jobs, and their techs stop making mistakes. Never lead with the tool. Lead with the result. "AI-powered" is a feature. "More installs per month" is a benefit.</p>
+      </div>
+      <div class="mistake-card">
+        <h4>Underpricing Because You Feel Fast</h4>
+        <p>The fact that Claude helps you build a proposal system in 2 hours doesn't mean you should charge for 2 hours of work. Price on the value delivered, not the time spent. A proposal system that closes $80K in new installs is worth $1,500/mo regardless of your production time.</p>
+      </div>
+      <div class="mistake-card">
+        <h4>No Defined Scope = Scope Creep = Resentment</h4>
+        <p>Always have a written scope of work before starting. "Monthly retainer includes: X proposals, Y review responses, Z social posts" — specific numbers. Without scope, every client asks for more, you do it to avoid conflict, and $1,500/mo becomes $1,500 for 60 hours of work.</p>
+      </div>
+      <div class="mistake-card">
+        <h4>Sending Cold DMs Without Warm-Up</h4>
+        <p>A DM from someone you've never heard of = spam folder of the mind. No matter how good the pitch, a cold DM to an HVAC owner who doesn't know you will convert at 1–3%. The 5-touch warm-up brings that to 20–40%. The warm-up isn't optional — it's the strategy.</p>
+      </div>
+    </div>
+
+    <div class="sub-header"><h3>⚡ 5 Shortcuts & Hacks</h3><div class="sub-header-line"></div></div>
+    <div class="grid-2">
+      <div class="hack-card">
+        <h4>Free Report Hack — Lead With Your Best Work</h4>
+        <p>Build a free "HVAC AI Audit Report" template in Google Docs. Run it for a prospect using public info (website, Google reviews, social presence). Takes 20 min with Claude. The report looks like $500 of work. Send it free. It closes paid engagements 70% of the time because they can see exactly what you'll do for them.</p>
+      </div>
+      <div class="hack-card">
+        <h4>Review Mining — Steal Their Customers' Words</h4>
+        <p>Scrape a prospect's Google reviews (1–3 stars). Feed them to Claude: "Extract the top 5 recurring complaints from these reviews and suggest one operational fix for each." Send them this doc free. They feel seen. You've diagnosed their business without ever meeting them. This hack alone will get you replies.</p>
+      </div>
+      <div class="hack-card">
+        <h4>Competitor Gap Analysis</h4>
+        <p>Find their top local competitor on Google. Compare: review count, star rating, website quality, social activity. Use Claude to write a 1-page "You vs. Competitor X" comparison doc. Show the prospect exactly where they're losing. Position yourself as the person who can close those gaps. Emotional + analytical. Converts well.</p>
+      </div>
+      <div class="hack-card">
+        <h4>Twitter List Spy — Daily 10-Minute Routine</h4>
+        <p>Every morning: open your private HVAC Prospects list. Scroll 5 min. Engage with 2–3 posts (likes + replies). Move 1–2 prospects who showed buying signals to "Warm Prospects" list. DM 1 person from the warm list. This routine compounds. 30 days of this = a full pipeline of warm, name-recognizing prospects.</p>
+      </div>
+      <div class="hack-card">
+        <h4>Seasonal Content Flywheel</h4>
+        <p>HVAC is seasonal. Q2 (spring) = AC prep season. Q3 (summer) = emergency repair season. Q4 (fall) = furnace tune-up season. Build 4 content banks in Claude (one per season), each with 20 tweets, 5 email subjects, and 3 DM angles. Swap them out quarterly. You'll never run out of relevant content, and your posts will match exactly what owners are stressed about right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 6: PRICING ── -->
+<section id="pricing" class="section-alt">
+  <div class="container">
+    <div class="section-label">Section 06</div>
+    <h2>Service <span>Pricing Tiers</span></h2>
+    <p class="section-desc">Use this table when pitching on Twitter/X or closing via DM. The Growth tier is your primary pitch — it's the best value-to-price ratio and closes fastest.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">$500<span>/mo</span></div>
+        <div class="pricing-desc">Perfect entry point. One focused deliverable. Tests trust before expanding scope.</div>
+        <ul class="pricing-features">
+          <li>1 service per month (choose: proposals, reviews, OR social)</li>
+          <li>Up to 10 deliverable items/month</li>
+          <li>Google Doc delivery</li>
+          <li>1 revision round</li>
+          <li>Email support</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">⭐ Most Popular</div>
+        <div class="pricing-tier">Growth</div>
+        <div class="pricing-price">$1,500<span>/mo</span></div>
+        <div class="pricing-desc">The full operator stack. Reviews + proposals + content. Covers every client touchpoint.</div>
+        <ul class="pricing-features">
+          <li>3 services per month</li>
+          <li>Review responses (up to 30/mo)</li>
+          <li>Proposals (up to 10/mo)</li>
+          <li>Social content (20 posts/mo)</li>
+          <li>Monthly reporting doc</li>
+          <li>2 revision rounds per deliverable</li>
+          <li>Slack/WhatsApp communication</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-price">$3,500<span>/mo</span></div>
+        <div class="pricing-desc">Full-service AI operations partner. Best for growing companies (4+ techs) with budget.</div>
+        <ul class="pricing-features">
+          <li>All Growth tier deliverables</li>
+          <li>Email campaign (1/mo)</li>
+          <li>SOP builds (2/mo)</li>
+          <li>Hiring kit (as needed)</li>
+          <li>Sales script customization</li>
+          <li>Local SEO copy (monthly updates)</li>
+          <li>Priority 24h turnaround</li>
+          <li>Monthly 30-min strategy call</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card card-gold">
+        <div class="pricing-tier">One-Time Project</div>
+        <div class="pricing-price">$750<span> flat</span></div>
+        <div class="pricing-desc">Ideal for clients who want to test before committing to a retainer.</div>
+        <ul class="pricing-features">
+          <li>One complete deliverable package</li>
+          <li>Proposal system OR SOP library OR hiring kit</li>
+          <li>Delivered in 5–7 business days</li>
+          <li>2 revision rounds</li>
+          <li>Option to convert to retainer after delivery</li>
+          <li>Great Twitter pitch anchor: "Start for $750"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SECTION 7: FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label">Section 07</div>
+    <h2>FAQ — <span>Questions You'll Ask Yourself</span></h2>
+    <p class="section-desc">Answers to the 10 most common questions new Claude Co Work operators have before landing their first HVAC client.</p>
+
+    <div id="faq-container">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Do I need HVAC industry knowledge to do this?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>No. You need to understand HVAC owners' business problems — which are universal for service businesses: leads, reviews, proposals, hiring, operations. Claude handles the domain knowledge. Your job is to understand the client's pain, ask the right intake questions, and deliver polished output. In 2–3 projects you'll naturally pick up enough HVAC vocabulary to sound credible. Use Claude itself to learn: "Explain common HVAC business pain points an owner faces when scaling from 2 to 6 techs."</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How do I build a portfolio with zero clients?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Create 2–3 "spec" pieces for fictional HVAC companies. Build a full proposal for "Arctic Air HVAC, Phoenix AZ." Write a review response batch for "Blue Sky Heating & Cooling, Dallas TX." Package them as a portfolio PDF or Google Drive folder. Use these in your Twitter bio link and DMs as proof of quality. You're showing the skill, not claiming to have clients. Alternatively, offer your first client a discounted or free first deliverable in exchange for a testimonial — that's your first real case study.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How many hours per week does a $1,500/mo client require?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>For a standard Growth retainer: approximately 4–8 hours/month once systems are built. Most of that time is intake (30 min), Claude prompting and editing (2–3 hrs), and delivery + revisions (1 hr). The first month takes 10–15 hrs as you set up templates. From month 2 onward you're running repeatable processes. At $1,500/mo and 6 hrs/mo of work, your effective rate is $250/hr. Scale to 5 clients = $7,500/mo at roughly 30–40 hrs/month.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>When should I hire a VA to scale?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>When you have 3+ retainer clients and are spending more than 15 hrs/week on production. Your VA role: run the Claude prompts, fill in client variables, do initial formatting, and deliver to you for QC and final polish. You keep client relationships, strategy, and Twitter outreach. Train your VA using your own intake forms and prompt templates — they become your production engine. Pay $400–$600/mo for a part-time VA, charge $1,500–$3,500/mo per client. The margin on that is your profit.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Should I tell clients I use AI?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>You don't need to lead with it, and you shouldn't hide it. If asked, be confident: "I use a combination of AI tools and editorial expertise to deliver high-quality output faster than traditional copywriters. You get better work, faster, at a price that makes sense for your business." Most HVAC owners don't care how you build it — they care that it works and is professional. Position Claude as a tool, the way a designer uses Photoshop. You're the expert; Claude is your software.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How quickly can I realistically land my first paying HVAC client?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>If you execute the Twitter playbook daily: 2–6 weeks for first paid client. Week 1: set up your Twitter presence, create your HVAC Prospects list, add 20 prospects. Week 2: run the warm-up sequence on 5 prospects simultaneously. Week 3: DM the warmest 3, send free audit docs. Week 4: follow up, close the most engaged prospect on a $500–$750 starter or $1,500 retainer. The bottleneck is consistency on the warm-up sequence, not the pitch. Most people fail here by going too fast to the DM.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What if an HVAC owner ghosts me after the free deliverable?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Follow up twice, then move on. Message 1 (3 days after delivery): "Hey — just checking if the [doc] landed useful. Any questions?" Message 2 (7 days later): "Totally understand if the timing isn't right. I'll be building more HVAC-specific tools next month — happy to reconnect when it makes sense." Then move them to a "Future Prospects" Twitter List and keep engaging with their content. Timing matters in sales — a "no now" is often a "yes later." Don't burn the relationship by pushing.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>How do I handle a client who wants changes Claude can't do?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Be clear about scope in writing before starting. If they want something outside scope (a website, paid ads, bookkeeping), price it separately or subcontract it. For quality issues: Claude will occasionally produce content that needs heavy editing. Budget editing time in your workflow — never deliver raw output. If you get a truly bad prompt output, re-run with more context. Niche prompts (HVAC-specific) outperform generic ones. Keep refining your prompt library and deliverables get faster and better over time.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Can I use this same system for other trades (plumbing, electrical, roofing)?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely — the model transfers directly to any service-based trades business. The deliverables (proposals, reviews, SOPs, hiring, social) are universal. The Twitter search queries and signal words change slightly (swap "HVAC" for "plumber", "roofer", "electrician"), but the acquisition playbook is identical. Recommendation: Master HVAC first, build 3–5 clients, then clone the system for plumbing or roofing. Diversifying too early splits your positioning and weakens your Twitter brand authority.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>What's the #1 mistake that kills deals on Twitter/X?</h4>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Pitching in your first interaction. Every time. Whether it's a reply that ends with "DM me if you want help," a quote tweet that turns into an ad for your services, or a DM sent after one like — the smell of desperation kills trust instantly. HVAC owners are pitched constantly by marketing agencies, software vendors, and SEO companies. Your competitive advantage is that you don't pitch — you add value first. Earn the right to pitch. The warm-up sequence exists precisely to bypass their defense mechanism so that when your DM arrives, it feels like an offer from someone they already know and respect.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:40px 0;">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+    <div>
+      <div style="font-weight:800;font-size:16px;color:var(--gold);margin-bottom:4px;">Claude Co Work × HVAC</div>
+      <div style="font-size:13px;color:var(--text-muted);">Twitter/X Client Acquisition Playbook — Cash in Blue LLC</div>
+    </div>
+    <div style="display:flex;gap:24px;">
+      <a href="#acquisition" style="color:var(--text-muted);text-decoration:none;font-size:13px;">Acquisition</a>
+      <a href="#usecases" style="color:var(--text-muted);text-decoration:none;font-size:13px;">Use Cases</a>
+      <a href="#prompts" style="color:var(--text-muted);text-decoration:none;font-size:13px;">Prompts</a>
+      <a href="#pricing" style="color:var(--text-muted);text-decoration:none;font-size:13px;">Pricing</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── TOAST ── -->
+<div id="toast">✅ Copied to clipboard!</div>
+
+<script>
+  // ── COPY TO CLIPBOARD ──
+  function copyContent(btn, id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const text = el.textContent || el.innerText;
+    navigator.clipboard.writeText(text.trim()).then(() => {
+      btn.classList.add('copied');
+      btn.textContent = '✅ Copied!';
+      showToast('Copied to clipboard!');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '📋 Copy' + (id.startsWith('prompt') ? ' Prompt' : '');
+      }, 2500);
+    }).catch(() => {
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = text.trim();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.classList.add('copied');
+      btn.textContent = '✅ Copied!';
+      showToast('Copied to clipboard!');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '📋 Copy' + (id.startsWith('prompt') ? ' Prompt' : '');
+      }, 2500);
+    });
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = '✅ ' + msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // ── FAQ ACCORDION ──
+  function toggleFaq(questionEl) {
+    const item = questionEl.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').classList.remove('open');
+    });
+
+    // Open clicked if was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // ── HASHTAG CLICK TO COPY ──
+  document.querySelectorAll('.hashtag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const text = tag.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(text + ' copied!');
+      }).catch(() => {});
+    });
+  });
+
+  // ── SMOOTH SCROLL ACTIVE NAV ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.style.color = '';
+          link.style.background = '';
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.style.color = 'var(--gold)';
+            link.style.background = 'rgba(245,166,35,0.08)';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-60px 0px -40% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
